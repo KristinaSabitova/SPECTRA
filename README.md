@@ -110,7 +110,26 @@ cp .env.example .env
 docker compose up -d
 ```
 
-Ver [INSTALL.md](INSTALL.md) para configuración completa.
+### Sin Docker (en local)
+
+La versión web pública ya no está desplegada: SPECTRA se ejecuta en local desde
+un clon del repositorio. Resumen de lo necesario:
+
+- **Python 3.11 o 3.12** (con 3.14 fallan `pydantic-core` y `asyncpg`) y Node.js 18+.
+- En `backend/.env`, además de los secretos: `DEMO_LAB_URL=http://127.0.0.1:`.
+  Sin esto, la protección SSRF bloquea el laboratorio y cualquier agente local.
+- Tres procesos: backend (`uvicorn app.main:app --port 8000`), frontend
+  (`npm run dev`, puerto 3000) y laboratorio (`cd lab && python lab_start.py`, puerto 8001).
+- El laboratorio funciona sin API key (modo simulación). Regístralo como
+  pipeline con el endpoint `http://127.0.0.1:8001/invoke`.
+
+Ver [INSTALL.md](INSTALL.md) para los pasos completos y la solución de problemas.
+
+### Vídeo demo
+
+[Vídeo de 2,5 minutos](https://kristinasabitova.github.io/portfolio/assets/demos/spectra-demo.mp4):
+un agente endurecido frente a los ataques (0 hallazgos) y el agente vulnerable
+del laboratorio comprometido (riesgo crítico).
 
 ---
 
